@@ -1,48 +1,41 @@
-import { education, certifications, languages } from "../data/profile";
-import Reveal, { SectionTitle } from "../components/Reveal";
+import Section from "../components/Section";
+import { certifications, education, languages, profile } from "../data/profile";
 
 export default function Education() {
   return (
-    <section id="formacion" className="px-4 py-20 sm:px-8 scroll-mt-10">
-      <div className="max-w-[1400px] mx-auto">
-        <SectionTitle>Formación</SectionTitle>
+    <Section id="sobre-mi" title="Sobre mí">
+      <div className="grid gap-12 lg:grid-cols-12">
+        <div className="lg:col-span-7 max-w-[40rem] space-y-5">
+          {profile.summary.map((p) => (
+            <p key={p}>{p}</p>
+          ))}
+        </div>
 
-        <div className="grid gap-12 mt-14 lg:grid-cols-3">
-          <Reveal>
-            <div className="eyebrow">Educación</div>
-            <h3 className="mt-3 text-3xl leading-none font-display">{education.title}</h3>
-            <p className="mt-2 text-muted">
-              {education.org} · {education.year}
-            </p>
-          </Reveal>
-
-          <Reveal delay={1}>
-            <div className="eyebrow">Certificaciones</div>
-            <ul className="mt-3 space-y-5">
+        <div className="space-y-8 lg:col-span-5">
+          <div>
+            <h3 className="display text-lg" style={{ fontStretch: "105%" }}>Formación</h3>
+            <p className="mt-2">{education.title}</p>
+            <p className="label">{education.org}, {education.year}</p>
+          </div>
+          <div>
+            <h3 className="display text-lg" style={{ fontStretch: "105%" }}>Certificaciones</h3>
+            <ul className="mt-2 space-y-3">
               {certifications.map((c) => (
                 <li key={c.title}>
-                  <h3 className="text-xl leading-tight font-display">{c.title}</h3>
-                  <p className="text-muted">
-                    {c.org} · {c.year}
-                  </p>
+                  {c.title}
+                  <span className="block label">{c.org}, {c.year}</span>
                 </li>
               ))}
             </ul>
-          </Reveal>
-
-          <Reveal delay={2}>
-            <div className="eyebrow">Idiomas</div>
-            <ul className="mt-3 space-y-5">
-              {languages.map((l) => (
-                <li key={l.name}>
-                  <h3 className="text-3xl leading-none font-display">{l.name}</h3>
-                  <p className="text-muted">{l.level}</p>
-                </li>
-              ))}
-            </ul>
-          </Reveal>
+          </div>
+          <div>
+            <h3 className="display text-lg" style={{ fontStretch: "105%" }}>Idiomas</h3>
+            <p className="mt-2">
+              {languages.map((l) => `${l.name} (${l.level})`).join(", ")}.
+            </p>
+          </div>
         </div>
       </div>
-    </section>
+    </Section>
   );
 }

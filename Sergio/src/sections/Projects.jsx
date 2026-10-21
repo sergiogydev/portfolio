@@ -1,58 +1,47 @@
-import { motion } from "framer-motion";
-import { FiArrowUpRight } from "react-icons/fi";
+import Diagram from "../components/Diagram";
+import Section from "../components/Section";
+import { diagramById } from "../data/diagrams";
 import { projects } from "../data/projects";
-import { artById } from "../components/CardArt";
-import Reveal, { SectionTitle } from "../components/Reveal";
 
-export default function Projects({ onOpen }) {
+export default function Projects() {
   return (
-    <section id="proyectos" className="px-4 py-20 sm:px-8 scroll-mt-10">
-      <div className="max-w-[1400px] mx-auto">
-        <SectionTitle>Mis apps</SectionTitle>
-        <Reveal as="p" className="max-w-xl mt-4 text-base text-muted">
-          Proyectos personales construidos de punta a punta: backend, frontend, base de datos y
-          despliegue. Pulsa en una para ver el detalle.
-        </Reveal>
+    <Section id="proyectos" title="Proyectos">
+      <p className="max-w-[40rem]">
+        Dos proyectos personales que he construido de principio a fin: backend, frontend, base de datos y despliegue.
+      </p>
 
-        <div className="grid gap-6 mt-14 sm:grid-cols-2">
-          {projects.map((p, i) => {
-            const Art = artById[p.id];
-            return (
-              <Reveal key={p.id} delay={i}>
-                <motion.button
-                  type="button"
-                  onClick={() => onOpen(p.id)}
-                  className="relative w-full overflow-hidden text-left rounded-[2rem] group"
-                  style={{ background: p.tint }}
-                  whileHover={{ y: -8 }}
-                  whileTap={{ scale: 0.99 }}
-                  transition={{ type: "spring", stiffness: 300, damping: 22 }}
-                >
-                  <div className="flex items-center justify-center py-14 sm:py-20">
-                    <motion.div
-                      className="w-[38%] max-w-[220px] aspect-square rounded-[22%] overflow-hidden shadow-[0_30px_60px_-15px_rgba(0,0,0,.5)]"
-                      whileHover={{ rotate: -6, scale: 1.08 }}
-                      initial={{ rotate: 4 }}
-                      transition={{ type: "spring", stiffness: 200, damping: 12 }}
-                    >
-                      <Art />
-                    </motion.div>
-                  </div>
-                  <div className="flex items-end justify-between gap-4 px-6 pb-6 text-white sm:px-8 sm:pb-8">
-                    <div>
-                      <h3 className="font-display text-4xl sm:text-5xl">{p.title}</h3>
-                      <p className="mt-1 text-sm text-white/75 max-w-[28ch]">{p.subtitle}</p>
-                    </div>
-                    <span className="grid w-12 h-12 transition-all duration-300 rounded-full shrink-0 place-items-center bg-white/20 group-hover:bg-white group-hover:text-black group-hover:rotate-45">
-                      <FiArrowUpRight className="w-6 h-6" />
-                    </span>
-                  </div>
-                </motion.button>
-              </Reveal>
-            );
-          })}
-        </div>
+      <div className="mt-14 space-y-20 lg:space-y-28">
+        {projects.map((p) => (
+          <article key={p.id} id={p.id} className="grid gap-10 lg:grid-cols-12 lg:gap-12">
+            <div className="lg:col-span-7">
+              <h3 className="display text-[clamp(2rem,3.6vw,3rem)]">{p.title}</h3>
+              <p className="mt-2 text-xl">{p.subtitle}</p>
+              <p className="mt-1 label">
+                {p.kind}, {p.period}
+              </p>
+
+              <p className="max-w-[40rem] mt-6">{p.description}</p>
+
+              <ul className="max-w-[40rem] mt-6 space-y-4 list-disc pl-5 marker:text-mark">
+                {p.highlights.map((h) => (
+                  <li key={h} className="text-soft">{h}</li>
+                ))}
+              </ul>
+
+              <p className="max-w-[40rem] mt-8">
+                <span className="label">Tecnologías: </span>
+                {p.stack.join(", ")}.
+              </p>
+            </div>
+
+            <figure className="lg:col-span-5 max-w-[30rem] lg:max-w-none">
+              <div className="p-4 border bg-surface border-line sm:p-6 lg:sticky lg:top-24">
+                <Diagram diagram={diagramById[p.id]} />
+              </div>
+            </figure>
+          </article>
+        ))}
       </div>
-    </section>
+    </Section>
   );
 }
