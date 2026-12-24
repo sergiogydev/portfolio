@@ -44,7 +44,7 @@ export const stackGroups = [
       { name: "Integración de LLM" },
       { name: "OpenAI API" },
       { name: "RAG (en formación)" },
-      { name: "AI Agents" },
+      { name: "Agentes de IA" },
     ],
   },
   {

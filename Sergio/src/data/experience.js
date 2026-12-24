@@ -24,7 +24,7 @@ export const experiences = [
     bullets: [
       "Diseño y desarrollo de un bot de incidencias vía WhatsApp (FastAPI) con GPT-4o mini para clasificar mensajes y PostGIS para geolocalización; arquitectura multi-repositorio y documentación técnica del esquema y la sincronización entre servicios.",
       "APIs REST para clientes del sector público con Spring Boot, FastAPI, Laravel y NestJS, según los requisitos de cada proyecto.",
-      "Desarrollo y mantenimiento de un ERP empresarial con Laravel y Livewire 3.",
+      "Puesto principalmente de backend, con tareas full stack: desarrollo y mantenimiento de un ERP empresarial con Laravel y Livewire 3.",
       "Administración y despliegue de PostgreSQL y MariaDB en servidores Linux de producción y resolución de incidencias (zona horaria en MariaDB, secuencias en PostgreSQL tras migraciones).",
     ],
     stack: ["Spring Boot", "FastAPI", "Laravel", "Livewire 3", "NestJS", "PostgreSQL", "PostGIS", "MariaDB", "GPT-4o mini"],

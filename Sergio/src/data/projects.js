@@ -21,7 +21,7 @@ export const projects = [
   {
     id: "sueldin",
     title: "Sueldin",
-    subtitle: "Control de gastos e ingresos personales",
+    subtitle: "Gestor de tu presupuesto mensual",
     period: "2026",
     kind: "Proyecto personal",
     status: "",
@@ -31,10 +31,11 @@ export const projects = [
     highlights: [
       "Backend en Python / FastAPI con SQLAlchemy 2, Alembic y Pydantic v2, y persistencia en PostgreSQL.",
       "API REST documentada con OpenAPI. Cuentas y categorías como entidades sin límites artificiales y reglas de validación por tipo de movimiento aplicadas en el backend.",
+      "IA generativa con DeepSeek: propone presupuestos y recomendaciones a partir de tu sueldo y tus gastos, y el backend valida el formato de cada respuesta.",
       "Frontend en React y TypeScript con Vite.",
       "Script idempotente de importación del Excel original y despliegue completo con un único docker-compose.",
     ],
-    stack: ["Python", "FastAPI", "SQLAlchemy 2", "Alembic", "Pydantic v2", "PostgreSQL", "React", "TypeScript", "Vite", "Docker Compose"],
+    stack: ["Python", "FastAPI", "SQLAlchemy 2", "Alembic", "Pydantic v2", "PostgreSQL", "DeepSeek", "React", "TypeScript", "Vite", "Docker Compose"],
   },
   {
     id: "docspilot",

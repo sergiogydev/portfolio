@@ -34,5 +34,4 @@ export const certifications = [
 
 export const languages = [
   { name: "Español", level: "Nativo" },
-  { name: "Inglés", level: "B1" },
 ];

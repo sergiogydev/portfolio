@@ -33,7 +33,7 @@ export const codecoachDiagram = {
 export const sueldinDiagram = {
   id: "sueldin",
   title: "Arquitectura de Sueldin",
-  desc: "Un script idempotente importa el Excel original. Dentro de un docker-compose, el frontend React con TypeScript habla con la API FastAPI, que guarda cuentas, categorías y movimientos en PostgreSQL.",
+  desc: "Un script idempotente importa el Excel original. Dentro de un docker-compose, el frontend React con TypeScript habla con la API FastAPI, que usa DeepSeek para la parte de IA y guarda cuentas, categorías y movimientos en PostgreSQL.",
   viewBox: "0 0 440 468",
   groups: [
     { x: 20, y: 124, w: 400, h: 332, label: "docker-compose" },
@@ -41,7 +41,7 @@ export const sueldinDiagram = {
   nodes: [
     { x: 20, y: 8, w: 400, h: 60, label: "Excel original", sub: "La hoja de cálculo que sustituye la app" },
     { x: 40, y: 164, w: 360, h: 60, label: "Frontend", sub: "React · TypeScript · Vite" },
-    { x: 40, y: 262, w: 360, h: 72, label: "API", sub: "FastAPI · SQLAlchemy 2 · Pydantic v2" },
+    { x: 40, y: 262, w: 360, h: 72, label: "API", sub: "FastAPI · SQLAlchemy 2 · IA con DeepSeek" },
     { x: 40, y: 372, w: 360, h: 64, label: "PostgreSQL", sub: "Cuentas · categorías · movimientos" },
   ],
   edges: [
