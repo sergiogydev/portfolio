@@ -1,3 +1,4 @@
+import Marca from "../components/Marca";
 import { profile } from "../data/profile";
 
 const links = [
@@ -8,33 +9,27 @@ const links = [
 
 export default function Contact() {
   return (
-    <section id="contacto" className="border-t border-line">
-      <div className="max-w-[1280px] px-6 mx-auto py-16 lg:px-16 lg:py-24">
-        <h2 className="display text-[clamp(2rem,4.2vw,3.5rem)]">Contacto</h2>
-        <p className="max-w-[34rem] mt-6 text-xl">Si quieres hablar de un proyecto o de un puesto, escríbeme.</p>
-
-        <a
-          href={`mailto:${profile.email}`}
-          className="link display mt-8 inline-block text-[clamp(1.35rem,4.4vw,3.25rem)] break-all"
-          style={{ fontStretch: "105%" }}
-        >
-          {profile.email}
-        </a>
-
-        <ul className="flex flex-wrap mt-8 gap-x-8 gap-y-2 label !text-ink !text-base">
+    <footer id="contacto" className="contacto">
+      <div className="caja grid gap-6 justify-items-start">
+        <h2 className="t-l">¿Hablamos?</h2>
+        <p className="t-s max-w-[30em]">Si buscas a alguien para tu equipo de backend, escríbeme y te respondo.</p>
+        <a href={`mailto:${profile.email}`} className="correo">{profile.email}</a>
+        <ul className="flex flex-wrap gap-3 mt-4">
           {links.map((l) => (
             <li key={l.label}>
-              <a href={l.href} target="_blank" rel="noopener noreferrer" className="link">
-                {l.label}
+              <a href={l.href} target="_blank" rel="noopener noreferrer" className="boton boton-oscuro">
+                {l.label}<span className="sr-only"> (se abre en otra pestaña)</span>
               </a>
             </li>
           ))}
         </ul>
-
-        <p className="mt-16 label">
-          {profile.location}. © {new Date().getFullYear()} {profile.name}
-        </p>
       </div>
-    </section>
+      <div className="caja">
+        <div className="pie">
+          <p className="flex items-center gap-2.5"><Marca size={24} />{profile.name}</p>
+          <p>{profile.location}, {new Date().getFullYear()}</p>
+        </div>
+      </div>
+    </footer>
   );
 }

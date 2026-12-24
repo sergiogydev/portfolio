@@ -9,6 +9,9 @@ export const stackGroups = [
       { name: "REST APIs" },
       { name: "Node.js" },
       { name: "NestJS" },
+      { name: "Laravel" },
+      { name: "Maven" },
+      { name: "Tomcat" },
       { name: "Kotlin" },
     ],
   },
@@ -19,6 +22,7 @@ export const stackGroups = [
   {
     title: "Bases de datos",
     items: [
+      { name: "Oracle" },
       { name: "PostgreSQL" },
       { name: "MariaDB" },
       { name: "MongoDB" },
@@ -29,17 +33,17 @@ export const stackGroups = [
     title: "DevOps",
     items: [
       { name: "Docker" },
-      { name: "Kubernetes" },
       { name: "CI/CD" },
       { name: "Git" },
+      { name: "SVN" },
     ],
   },
   {
-    title: "IA Generativa",
+    title: "IA generativa",
     items: [
-      { name: "LLM Integration" },
+      { name: "Integración de LLM" },
       { name: "OpenAI API" },
-      { name: "RAG" },
+      { name: "RAG (en formación)" },
       { name: "AI Agents" },
     ],
   },
@@ -48,16 +52,21 @@ export const stackGroups = [
     items: [{ name: "Stripe" }],
   },
   {
-    title: "Frontend (secundario)",
+    title: "Frontend",
     items: [
       { name: "React" },
       { name: "Next.js" },
+      { name: "TypeScript" },
       { name: "JavaScript" },
+      { name: "Ext JS" },
     ],
   },
   {
-    title: "Otros",
+    title: "Pruebas y librerías",
     items: [
+      { name: "JUnit 5" },
+      { name: "Mockito" },
+      { name: "JaCoCo" },
       { name: "pytest" },
       { name: "Pydantic" },
       { name: "Playwright" },

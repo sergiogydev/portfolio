@@ -1,29 +1,29 @@
+import Marca from "./Marca";
 import { profile } from "../data/profile";
 
 const links = [
-  { href: "#proyectos", label: "Proyectos", always: true },
-  { href: "#experiencia", label: "Experiencia", always: true },
-  { href: "#stack", label: "Stack" },
-  { href: "#sobre-mi", label: "Sobre mí" },
-  { href: "#contacto", label: "Contacto", always: true },
+  { href: "#proyectos", label: "Proyectos" },
+  { href: "#experiencia", label: "Experiencia", ancho: true },
+  { href: "#stack", label: "Tecnologías", ancho: true },
+  { href: "#sobre-mi", label: "Sobre mí", ancho: true },
 ];
 
 export default function Header() {
   return (
-    <header className="sticky top-0 z-40 border-b bg-paper border-line">
-      <div className="flex items-center justify-between max-w-[1280px] px-6 mx-auto h-14 lg:px-16">
-        <a href="#top" className="text-base display whitespace-nowrap" style={{ fontStretch: "100%" }}>
+    <header className="cabecera">
+      <div className="caja flex items-center justify-between h-16">
+        <a href="#top" className="flex items-center gap-2.5 min-h-11 font-semibold whitespace-nowrap tracking-[-0.015em]">
+          <Marca size={28} />
           {profile.shortName}
         </a>
         <nav aria-label="Principal">
-          <ul className="flex gap-5 sm:gap-8 label !text-ink">
+          <ul className="flex items-center gap-4 sm:gap-8 text-[0.975rem]">
             {links.map((l) => (
-              <li key={l.href} className={l.always ? "" : "hidden sm:block"}>
-                <a href={l.href} className="link">
-                  {l.label}
-                </a>
+              <li key={l.href} className={l.ancho ? "hidden md:block" : "hidden sm:block"}>
+                <a href={l.href} className="enlace-nav">{l.label}</a>
               </li>
             ))}
+            <li><a href="#contacto" className="boton boton-corto">Contacto</a></li>
           </ul>
         </nav>
       </div>

@@ -39,7 +39,7 @@ export const sueldinDiagram = {
     { x: 20, y: 124, w: 400, h: 332, label: "docker-compose" },
   ],
   nodes: [
-    { x: 20, y: 16, w: 400, h: 52, label: "Excel original", sub: "La hoja de cálculo que sustituye la app" },
+    { x: 20, y: 8, w: 400, h: 60, label: "Excel original", sub: "La hoja de cálculo que sustituye la app" },
     { x: 40, y: 164, w: 360, h: 60, label: "Frontend", sub: "React · TypeScript · Vite" },
     { x: 40, y: 262, w: 360, h: 72, label: "API", sub: "FastAPI · SQLAlchemy 2 · Pydantic v2" },
     { x: 40, y: 372, w: 360, h: 64, label: "PostgreSQL", sub: "Cuentas · categorías · movimientos" },
@@ -51,7 +51,29 @@ export const sueldinDiagram = {
   ],
 };
 
+export const docspilotDiagram = {
+  id: "docspilot",
+  title: "Diseño de DocsPilot",
+  desc: "La documentación de FastAPI se limpia, se trocea y se convierte en embeddings que se guardan en PostgreSQL con pgvector. Cada pregunta recupera los fragmentos más parecidos, el modelo de lenguaje redacta la respuesta y el código valida las citas antes de devolverla.",
+  viewBox: "0 0 440 468",
+  groups: [{ x: 20, y: 228, w: 400, h: 224, label: "Consulta" }],
+  nodes: [
+    { x: 20, y: 16, w: 400, h: 60, label: "Ingesta", sub: "Limpieza · chunking · embeddings" },
+    { x: 20, y: 124, w: 400, h: 60, label: "PostgreSQL", sub: "Fragmentos y vectores con pgvector" },
+    { x: 40, y: 272, w: 360, h: 48, label: "Recuperación y umbral" },
+    { x: 40, y: 344, w: 170, h: 88, label: "LLM", sub: "Ollama en local" },
+    { x: 230, y: 344, w: 170, h: 88, label: "Validación", sub: "Las citas existen" },
+  ],
+  edges: [
+    { d: "M220 76 V124" },
+    { d: "M220 184 V228", label: "fragmentos parecidos", lx: 232, ly: 211 },
+    { d: "M125 320 V344" },
+    { d: "M210 388 H230" },
+  ],
+};
+
 export const diagramById = {
   codecoach: codecoachDiagram,
   sueldin: sueldinDiagram,
+  docspilot: docspilotDiagram,
 };

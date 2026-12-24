@@ -1,11 +1,31 @@
 export const projects = [
   {
+    id: "codecoach",
+    title: "CodeCoach",
+    subtitle: "Gestión de clases y ERP de alumnos para la enseñanza de programación",
+    period: "2026",
+    kind: "Proyecto personal",
+    status: "Despliegue en curso.",
+    fondo: "#cfe5dd",
+    description:
+      "Plataforma pensada para academias y profesores particulares de programación: combina la resolución de ejercicios asistida por IA con un ERP ligero de alumnos (matrícula, horas de clase, pagos y deuda por alumno), todo desde un mismo panel de profesor.",
+    highlights: [
+      "Backend en Java 17 / Spring Boot 4, organizado en módulos por dominio (usuarios, cursos, ejercicios, entregas, workspaces) comunicados solo a través de su capa de Service. Autenticación JWT y autorización en dos capas: rol en el controller y propiedad del recurso en el servicio.",
+      "Frontend en React 19 / TypeScript con Vite, TanStack Query para el estado de servidor y Tailwind con tokens semánticos (modo oscuro).",
+      "Módulo de IA generativa como servicio independiente (Python / FastAPI) con DeepSeek: pistas guiadas sobre un ejercicio (no autocompletado) y generación de resúmenes y flashcards a partir de la teoría en PDF, con extracción de texto vía PDFBox.",
+      "PostgreSQL con Flyway como única fuente de verdad del esquema (ddl-auto=validate). Tests unitarios de servicios con JUnit 5 + Mockito + AssertJ.",
+      "CI con GitHub Actions (build y test de backend, frontend e IA, y build de las tres imágenes Docker en cada push). Despliegue en curso sobre un servidor de OVHcloud con Docker Compose y Caddy.",
+    ],
+    stack: ["Java 17", "Spring Boot 4", "JWT", "React 19", "TypeScript", "TanStack Query", "FastAPI", "DeepSeek", "PostgreSQL", "Flyway", "JUnit 5", "Docker", "GitHub Actions"],
+  },
+  {
     id: "sueldin",
     title: "Sueldin",
     subtitle: "Control de gastos e ingresos personales",
     period: "2026",
     kind: "Proyecto personal",
-    tint: "#2563eb",
+    status: "",
+    fondo: "#f3e4bd",
     description:
       "Aplicación web de finanzas personales que sustituye a una hoja de cálculo propia: movimientos (gasto, ingreso y transferencia), presupuesto estimado frente a real por categoría, saldos por cuenta y resúmenes semanales, mensuales y anuales con panel de gráficas.",
     highlights: [
@@ -17,21 +37,20 @@ export const projects = [
     stack: ["Python", "FastAPI", "SQLAlchemy 2", "Alembic", "Pydantic v2", "PostgreSQL", "React", "TypeScript", "Vite", "Docker Compose"],
   },
   {
-    id: "codecoach",
-    title: "CodeCoach",
-    subtitle: "Gestión de clases y ERP de alumnos para la enseñanza de programación",
+    id: "docspilot",
+    title: "DocsPilot",
+    subtitle: "Asistente RAG con citas sobre documentación técnica",
     period: "2026",
     kind: "Proyecto personal",
-    tint: "#2e5c4c",
+    status: "Implementación en curso.",
+    fondo: "#f3dad1",
     description:
-      "Plataforma pensada para academias y profesores particulares de programación: combina la resolución de ejercicios asistida por IA con un ERP ligero de alumnos (matrícula, horas de clase, pagos y deuda por alumno), todo desde un mismo panel de profesor.",
+      "Asistente que responde en español con citas verificables sobre la documentación de FastAPI. Si la documentación no contiene la respuesta, está diseñado para decirlo en lugar de inventarla.",
     highlights: [
-      "Backend en Java 17 / Spring Boot 4, organizado en módulos por dominio (usuarios, cursos, ejercicios, entregas, workspaces) comunicados solo a través de su capa de Service. Autenticación JWT y autorización en dos capas: rol en el controller y propiedad del recurso en el servicio.",
-      "Frontend en React 19 / TypeScript con Vite, TanStack Query para el estado de servidor y Tailwind con tokens semánticos (modo oscuro).",
-      "Módulo de IA generativa como servicio independiente (Python / FastAPI) con DeepSeek: pistas guiadas sobre un ejercicio (no autocompletado) y generación de resúmenes y flashcards a partir de la teoría en PDF, con extracción de texto vía PDFBox.",
-      "PostgreSQL con Flyway como única fuente de verdad del esquema (ddl-auto=validate). Tests unitarios de servicios con JUnit 5 + Mockito + AssertJ.",
-      "CI con GitHub Actions (build y test de backend, frontend e IA, y build de las tres imágenes Docker en cada push). Orquestación con Kubernetes y despliegue en curso sobre OVHCloud — demo pública disponible en breve.",
+      "Arquitectura diseñada y documentada en 33 decisiones: chunking, búsqueda vectorial, validación de las salidas del modelo y evaluación con un dataset propio.",
+      "Ya construido: interfaz propia para el LLM con cliente compatible con OpenAI, trazas de cada llamada y esquema de PostgreSQL con migraciones de Alembic.",
+      "Siguiente paso: ingesta, recuperación con pgvector, respuestas con citas y evaluación.",
     ],
-    stack: ["Java 17", "Spring Boot 4", "JWT", "React 19", "TypeScript", "TanStack Query", "FastAPI", "DeepSeek", "PostgreSQL", "Flyway", "JUnit 5", "Docker", "Kubernetes", "GitHub Actions"],
+    stack: ["Python", "FastAPI", "SQLAlchemy 2", "Alembic", "Pydantic v2", "PostgreSQL", "pgvector", "Ollama", "pytest"],
   },
 ];

@@ -2,28 +2,20 @@ export const profile = {
   name: "Sergio García Yugueros",
   shortName: "Sergio García",
   role: "Backend Developer",
-  tagline: "Backend Developer · Java · Spring Boot · SQL · APIs REST",
   location: "León, España",
   email: "sgarciayugueros@gmail.com",
   phone: "+34 640 576 670",
   github: "https://github.com/sergiogydev",
   githubHandle: "@sergiogydev",
-  linkedin: "https://linkedin.com/in/sergio-garc%C3%ADa-yugueros-754451250",
+  linkedin: "https://www.linkedin.com/in/sergio-garc%C3%ADa-yugueros",
   website: "https://sergiogydev.vercel.app",
   cvUrl: "/CV_Sergio.pdf",
   summary: [
-    "Backend Developer graduado en Ingeniería Informática con 4 años de experiencia en el sector tecnológico. Especializado en backend con Java y Spring Boot, diseño de APIs REST, arquitectura de software y bases de datos relacionales y no relacionales.",
-    "Actualmente enfocado en aplicaciones impulsadas por Inteligencia Artificial mediante integración de LLMs (OpenAI), automatización de procesos inteligentes y sistemas backend escalables, aplicando buenas prácticas como Docker, testing y CI/CD.",
+    "Soy desarrollador backend e ingeniero informático. Desarrollo software profesionalmente desde septiembre de 2025 y antes pasé más de tres años en soporte técnico y automatización.",
+    "Hoy trabajo con aplicaciones corporativas en Java 8 y 17, Maven, Tomcat y Oracle: desarrollo evolutivo, pruebas y mejoras de calidad. Antes integré modelos de OpenAI en un sistema de incidencias ciudadanas para el sector público, que clasifica los mensajes y extrae sus datos con servicios en Python y FastAPI.",
+    "En paralelo me formo en IA generativa aplicada (RAG, embeddings y evaluación de sistemas con LLM) con un proyecto propio, DocsPilot.",
   ],
 };
-
-export const worksWith = [
-  "UTE CTDA · Indra · Kapsch · Worldline",
-  "Soluciones Smart de Territorio",
-  "Electro Garpa",
-  "HPE",
-  "Certitec",
-];
 
 export const education = {
   title: "Grado en Ingeniería Informática",

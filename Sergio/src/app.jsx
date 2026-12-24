@@ -23,7 +23,7 @@ export default function App() {
 
   return (
     <div className="overflow-x-clip">
-      <a href="#contenido" className="skip">Saltar al contenido</a>
+      <a href="#contenido" className="saltar">Saltar al contenido</a>
       <Header />
       <main id="contenido">
         <Hero />

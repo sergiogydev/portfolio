@@ -36,7 +36,7 @@ export default function Diagram({ diagram, delay = 0 }) {
       viewBox={viewBox}
       role="img"
       aria-labelledby={`${titleId} ${descId}`}
-      className="block w-full h-auto text-ink"
+      className="block w-full h-auto"
     >
       <title id={titleId}>{title}</title>
       <desc id={descId}>{desc}</desc>
@@ -48,17 +48,17 @@ export default function Diagram({ diagram, delay = 0 }) {
             y={g.y}
             width={g.w}
             height={g.h}
-            rx="2"
+            rx="10"
             fill="none"
-            stroke="var(--soft)"
+            stroke="var(--grafito-suave)"
             strokeWidth="1.5"
             strokeDasharray="5 5"
           />
-          <text x={g.x + 16} y={g.y + 28} className="label" fill="var(--ink)" style={{ fontSize: 18, fontWeight: 600 }}>
+          <text x={g.x + 16} y={g.y + 28} fill="var(--grafito)" style={{ fontSize: 18, fontWeight: 600 }}>
             {g.label}
           </text>
           {g.sub && (
-            <text x={g.x + g.w - 16} y={g.y + 28} textAnchor="end" className="label" style={{ fontSize: 15, fill: "var(--soft)" }}>
+            <text x={g.x + g.w - 16} y={g.y + 28} textAnchor="end" style={{ fontSize: 15, fill: "var(--grafito-suave)" }}>
               {g.sub}
             </text>
           )}
@@ -67,9 +67,9 @@ export default function Diagram({ diagram, delay = 0 }) {
 
       {edges.map((e, i) => (
         <g key={e.d}>
-          <motion.path d={e.d} fill="none" stroke="var(--ink)" strokeWidth="1.5" {...draw(i)} />
+          <motion.path d={e.d} fill="none" stroke="var(--grafito)" strokeWidth="1.5" {...draw(i)} />
           {e.label && (
-            <motion.text x={e.lx} y={e.ly} className="label" fill="var(--mark)" style={{ fontSize: 15, fontWeight: 600 }} {...fade(8 + i)}>
+            <motion.text x={e.lx} y={e.ly} fill="#8a4a34" style={{ fontSize: 15, fontWeight: 600 }} {...fade(8 + i)}>
               {e.label}
             </motion.text>
           )}
@@ -81,20 +81,19 @@ export default function Diagram({ diagram, delay = 0 }) {
         const cy = n.y + n.h / 2;
         return (
           <motion.g key={n.label} {...fade(i + groups.length)}>
-            <rect x={n.x} y={n.y} width={n.w} height={n.h} rx="2" fill="var(--surface)" stroke="var(--ink)" strokeWidth="1.5" />
+            <rect x={n.x} y={n.y} width={n.w} height={n.h} rx="10" fill="var(--papel)" stroke="var(--grafito)" strokeWidth="1.5" />
             <text
               x={cx}
               y={n.sub ? cy - 4 : cy}
               textAnchor="middle"
               dominantBaseline="central"
-              className="display"
-              fill="var(--ink)"
-              style={{ fontSize: 18, fontStretch: "100%", fontWeight: 700, letterSpacing: "-0.01em" }}
+              fill="var(--grafito)"
+              style={{ fontSize: 18, fontWeight: 650, letterSpacing: "-0.01em" }}
             >
               {n.label}
             </text>
             {n.sub && (
-              <text x={cx} y={cy + 17} textAnchor="middle" dominantBaseline="central" className="label" style={{ fontSize: 15, fill: "var(--soft)" }}>
+              <text x={cx} y={cy + 17} textAnchor="middle" dominantBaseline="central" style={{ fontSize: 15, fill: "var(--grafito-suave)" }}>
                 {n.sub}
               </text>
             )}
@@ -103,7 +102,7 @@ export default function Diagram({ diagram, delay = 0 }) {
       })}
 
       {notes.map((n) => (
-        <motion.text key={n.text} {...fade(12)} className="label" style={{ fontSize: 14, fill: "var(--soft)" }}>
+        <motion.text key={n.text} {...fade(12)} style={{ fontSize: 12, fill: "var(--grafito-suave)" }}>
           <tspan x={n.x} y={n.y}>{n.text}</tspan>
           <tspan x={n.x} dy="18">{n.text2}</tspan>
         </motion.text>
