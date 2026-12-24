@@ -8,7 +8,7 @@ export const profile = {
   github: "https://github.com/sergiogydev",
   githubHandle: "@sergiogydev",
   linkedin: "https://www.linkedin.com/in/sergio-garc%C3%ADa-yugueros",
-  website: "https://sergiogydev.vercel.app",
+  website: "https://sergiogy.dev",
   cvUrl: "/CV_Sergio.pdf",
   summary: [
     "Soy desarrollador backend e ingeniero informático. Desarrollo software profesionalmente desde septiembre de 2025 y antes pasé más de tres años en soporte técnico y automatización.",
