@@ -16,6 +16,11 @@ function Proyecto({ p, grande }) {
           {p.highlights.map((h) => <li key={h}>{h}</li>)}
         </ul>
         <p className="nota">{p.stack.join(", ")}</p>
+        {p.url && (
+          <a href={p.url} target="_blank" rel="noopener noreferrer" className="boton justify-self-start">
+            {p.enlace}<span className="sr-only"> (se abre en otra pestaña)</span>
+          </a>
+        )}
       </div>
       <figure className="lamina">
         <Diagram diagram={diagramById[p.id]} />

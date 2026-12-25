@@ -1,4 +1,4 @@
-import Webs from "../components/Webs";
+import Baraja from "../components/Baraja";
 import { experiences } from "../data/experience";
 import { profile } from "../data/profile";
 
@@ -25,7 +25,7 @@ export default function Hero() {
               </a>
             </div>
           </div>
-          <Webs />
+          <Baraja />
         </div>
       </div>
     </section>

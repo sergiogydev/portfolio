@@ -21,11 +21,13 @@ export const projects = [
   {
     id: "sueldin",
     title: "Sueldin",
-    subtitle: "Gestor de tu presupuesto mensual",
+    subtitle: "Gestor de gastos y presupuesto mensual",
     period: "2026",
     kind: "Proyecto personal",
     status: "",
     fondo: "#f3e4bd",
+    url: "https://sueldin.es/",
+    enlace: "Abrir Sueldin",
     description:
       "Aplicación web de finanzas personales que sustituye a una hoja de cálculo propia: movimientos (gasto, ingreso y transferencia), presupuesto estimado frente a real por categoría, saldos por cuenta y resúmenes semanales, mensuales y anuales con panel de gráficas.",
     highlights: [
@@ -40,10 +42,10 @@ export const projects = [
   {
     id: "docspilot",
     title: "DocsPilot",
-    subtitle: "Asistente RAG con citas sobre documentación técnica",
+    subtitle: "Gestor documental con IA que responde con citas",
     period: "2026",
     kind: "Proyecto personal",
-    status: "Implementación en curso.",
+    status: "En desarrollo.",
     fondo: "#f3dad1",
     description:
       "Asistente que responde en español con citas verificables sobre la documentación de FastAPI. Si la documentación no contiene la respuesta, está diseñado para decirlo en lugar de inventarla.",

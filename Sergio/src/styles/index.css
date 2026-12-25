@@ -74,7 +74,7 @@ p, li, dd { text-wrap: pretty; }
   .enlace-nav { display: inline-flex; align-items: center; min-height: 2.75rem; }
   .enlace-nav:hover { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.4em; }
 
-  /* Portada: el titular y dos webs reales en capas. Webs.jsx pone --mx y --my (de -1 a 1) según el cursor. */
+  /* Portada: el titular y una baraja de proyectos. Baraja.jsx pone --mx y --my (de -1 a 1) según el cursor. */
   .portada { --borde: clamp(0.75rem, 1.5vw, 1.5rem); padding-inline: var(--borde); }
   .portada-panel { overflow: hidden; border-radius: clamp(1.5rem, 2.6vw, 2.75rem); background: var(--piedra); }
   .portada-dentro { display: grid; gap: 2.75rem; max-width: calc(var(--ancho) + 2 * (var(--margen) - var(--borde))); margin-inline: auto; padding: 2.25rem max(1.1rem, calc(var(--margen) - var(--borde))); }
@@ -83,17 +83,31 @@ p, li, dd { text-wrap: pretty; }
   .portada-texto .t-s { max-width: 27em; }
   .portada-botones { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 
-  .webs { --mx: 0; --my: 0; display: grid; perspective: 90rem; }
-  .web { position: relative; display: grid; gap: 0.75rem; width: 82%; transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
-  .web img { display: block; width: 100%; height: auto; border-radius: clamp(0.6rem, 1vw, 1rem); background: #fff; box-shadow: 0 0 0 1px rgb(38 40 43 / 0.08), 0 1.5rem 3.5rem -1rem rgb(38 40 43 / 0.38); }
-  .web b { font-weight: 600; }
-  .web-detras { justify-self: end; transform: translate3d(calc(var(--mx) * -0.6rem), calc(var(--my) * -0.4rem), 0) rotateY(calc(-7deg + var(--mx) * 5deg)) rotateX(calc(3deg - var(--my) * 4deg)); }
-  .web-delante { margin-top: -21%; transform: translate3d(calc(var(--mx) * 1.1rem), calc(var(--my) * 0.8rem), 3rem) rotateY(calc(-7deg + var(--mx) * 7deg)) rotateX(calc(3deg - var(--my) * 5deg)); }
-  .web:is(:hover, :focus-visible) { z-index: 1; transform: translate3d(0, -0.4rem, 5rem); }
-  .web:is(:hover, :focus-visible) b { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.3em; }
-  .webs > * { animation: web-entra 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
-  .webs > :last-child { animation-delay: 0.15s; }
-  @keyframes web-entra { from { opacity: 0; transform: translate3d(0, 5rem, -8rem) rotateY(-24deg); } }
+  .baraja { --mx: 0; --my: 0; display: grid; gap: 1.5rem; min-width: 0; }
+  .cartas { position: relative; aspect-ratio: 1440 / 900; margin: 13% 12% 0 0; perspective: 90rem; }
+  /* --n es el puesto en la baraja: 0 delante, 4 al fondo. Cuanto más atrás, menos se mueve. */
+  .carta {
+    position: absolute; inset: 0; z-index: calc(5 - var(--n)); overflow: hidden; background: #fff;
+    border-radius: clamp(0.6rem, 1vw, 1rem); transform-origin: 100% 0;
+    box-shadow: 0 0 0 1px rgb(38 40 43 / 0.1), 0 1.25rem 3rem -1rem rgb(38 40 43 / 0.35);
+    transform:
+      translate3d(calc(var(--n) * 2.3% + var(--mx) * (1rem - var(--n) * 0.32rem)), calc(var(--n) * -5% + var(--my) * (0.7rem - var(--n) * 0.22rem)), 0)
+      rotateY(calc(-5deg + var(--mx) * 5deg)) rotateX(calc(2deg - var(--my) * 4deg)) scale(calc(1 - var(--n) * 0.035));
+    transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+    animation: carta-entra 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; animation-delay: calc((4 - var(--n)) * 0.07s);
+  }
+  .carta img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .carta-texto { container-type: inline-size; display: grid; height: 100%; align-content: space-between; padding: 7%; background: #f3dad1; }
+  .carta-texto b { font-size: 13cqw; font-weight: 600; line-height: 1; letter-spacing: -0.045em; }
+  .carta-texto span { font-size: 4.4cqw; line-height: 1.3; letter-spacing: -0.015em; }
+  @keyframes carta-entra { from { opacity: 0; transform: translate3d(0, 5rem, -8rem) rotateY(-20deg); } }
+
+  .nombres { display: flex; flex-wrap: wrap; gap: 0 1.35rem; }
+  .nombres button { min-height: 2.75rem; color: var(--grafito-suave); font-weight: 550; cursor: pointer; border-bottom: 2px solid transparent; transition: color 0.2s, border-color 0.2s; }
+  .nombres button:hover { color: var(--grafito); }
+  .nombres button[aria-pressed="true"] { color: var(--grafito); border-color: var(--azul); }
+  .baraja-pie { min-height: 3.1em; }
+  .baraja-pie a { font-weight: 600; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.25em; white-space: nowrap; }
 
   .seccion { padding-top: var(--aire); }
   .seccion h2 { margin-bottom: clamp(2rem, 4vw, 3.5rem); }
@@ -128,7 +142,6 @@ p, li, dd { text-wrap: pretty; }
   @media (max-width: 40rem) {
     .portada-texto .t-s { font-size: 1.05rem; }
     .portada-botones .boton { flex: 1; padding-inline: 0.5rem; white-space: nowrap; }
-    .web { width: 90%; }
   }
   @media (min-width: 40rem) {
     .tecnologias { grid-template-columns: 1fr 1fr; }
