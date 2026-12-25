@@ -22,8 +22,6 @@
   --linea: #d9d9d3;
   --azul: #2438d8;
   --sol: #ffb81c;
-  --yeso: #e6a37c;
-  --tinta: #17183a;
 
   --margen: clamp(1.25rem, 4.4vw, 4rem);
   --ancho: 86rem;
@@ -76,35 +74,26 @@ p, li, dd { text-wrap: pretty; }
   .enlace-nav { display: inline-flex; align-items: center; min-height: 2.75rem; }
   .enlace-nav:hover { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.4em; }
 
-  /* Portada: la pared, el suelo y la luz los dibuja escenaS.js; .escena-s marca dónde va la S y a qué altura está el suelo. */
+  /* Portada: el titular y dos webs reales en capas. Webs.jsx pone --mx y --my (de -1 a 1) según el cursor. */
   .portada { --borde: clamp(0.75rem, 1.5vw, 1.5rem); padding-inline: var(--borde); }
-  .escena {
-    --pieza-apagada: rgb(23 24 58 / 0.22);
-    position: relative; overflow: hidden; isolation: isolate; border-radius: clamp(1.5rem, 2.6vw, 2.75rem);
-    background: var(--yeso); color: var(--tinta);
-    --alto-s: 12rem; min-height: calc(100svh - 4rem - var(--borde));
-  }
-  .escena > canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; touch-action: pan-y; }
-  .escena-s { position: absolute; pointer-events: none; left: 50%; translate: -50% 0; bottom: 8.25rem; height: var(--alto-s); aspect-ratio: 26 / 24; }
-  .escena-dentro { position: relative; min-height: inherit; max-width: calc(var(--ancho) + 2 * (var(--margen) - var(--borde))); padding: 1.75rem max(1.1rem, calc(var(--margen) - var(--borde))) 1rem; display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; pointer-events: none; }
-  .escena-dentro a { pointer-events: auto; }
-  .escena-dentro :focus-visible { outline-color: var(--tinta); }
-  .escena-texto { display: grid; gap: 1rem; }
-  .escena-texto .t-xl { font-size: clamp(2.1rem, min(4.4vw, 8.4svh), 4.4rem); }
-  .escena-texto .t-s { max-width: 27em; }
-  .escena-botones { display: flex; flex-wrap: wrap; gap: 0.75rem; }
-  .escena .boton { background: var(--azul); }
-  .escena .boton:hover { background: var(--tinta); color: #fff; }
-  .escena .boton-claro { background: transparent; color: var(--tinta); box-shadow: inset 0 0 0 1.5px var(--tinta); }
+  .portada-panel { overflow: hidden; border-radius: clamp(1.5rem, 2.6vw, 2.75rem); background: var(--piedra); }
+  .portada-dentro { display: grid; gap: 2.75rem; max-width: calc(var(--ancho) + 2 * (var(--margen) - var(--borde))); margin-inline: auto; padding: 2.25rem max(1.1rem, calc(var(--margen) - var(--borde))); }
+  .portada-texto { display: grid; gap: clamp(1.25rem, 3svh, 2rem); align-content: center; }
+  .portada-texto .t-xl { font-size: clamp(2.1rem, 4.1vw, 4.1rem); }
+  .portada-texto .t-s { max-width: 27em; }
+  .portada-botones { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 
-  .piezas { margin-top: calc(var(--alto-s) + 1.5rem); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(0.75rem, 2vw, 2rem); }
-  .pieza { position: relative; display: flex; align-items: center; gap: 1rem; min-height: 3.5rem; padding-block: 0.9rem 0.5rem; border-top: 1.5px solid rgb(23 24 58 / 0.35); }
-  .pieza::before { content: ""; position: absolute; inset: -3px 0 auto; height: 4px; background: var(--tinta); transform: scaleX(0); transform-origin: left; transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
-  .pieza.activa::before { transform: none; }
-  .pieza svg { flex: none; width: 2.4rem; height: 2.4rem; transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
-  .pieza.activa svg { transform: scale(1.12); }
-  .pieza b { display: block; font-size: 1.15rem; font-weight: 600; line-height: 1.25; letter-spacing: -0.015em; }
-  .pieza small { display: block; font-size: 0.95rem; }
+  .webs { --mx: 0; --my: 0; display: grid; perspective: 90rem; }
+  .web { position: relative; display: grid; gap: 0.75rem; width: 82%; transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .web img { display: block; width: 100%; height: auto; border-radius: clamp(0.6rem, 1vw, 1rem); background: #fff; box-shadow: 0 0 0 1px rgb(38 40 43 / 0.08), 0 1.5rem 3.5rem -1rem rgb(38 40 43 / 0.38); }
+  .web b { font-weight: 600; }
+  .web-detras { justify-self: end; transform: translate3d(calc(var(--mx) * -0.6rem), calc(var(--my) * -0.4rem), 0) rotateY(calc(-7deg + var(--mx) * 5deg)) rotateX(calc(3deg - var(--my) * 4deg)); }
+  .web-delante { margin-top: -21%; transform: translate3d(calc(var(--mx) * 1.1rem), calc(var(--my) * 0.8rem), 3rem) rotateY(calc(-7deg + var(--mx) * 7deg)) rotateX(calc(3deg - var(--my) * 5deg)); }
+  .web:is(:hover, :focus-visible) { z-index: 1; transform: translate3d(0, -0.4rem, 5rem); }
+  .web:is(:hover, :focus-visible) b { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.3em; }
+  .webs > * { animation: web-entra 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+  .webs > :last-child { animation-delay: 0.15s; }
+  @keyframes web-entra { from { opacity: 0; transform: translate3d(0, 5rem, -8rem) rotateY(-24deg); } }
 
   .seccion { padding-top: var(--aire); }
   .seccion h2 { margin-bottom: clamp(2rem, 4vw, 3.5rem); }
@@ -127,7 +116,7 @@ p, li, dd { text-wrap: pretty; }
   .datos dt { font-weight: 600; }
   .datos dd span { display: block; font-size: 0.95rem; color: var(--grafito-suave); }
 
-  .contacto { margin-top: var(--aire); background: var(--grafito); color: #fff; padding-block: clamp(5rem, 9vw, 8.5rem) 1.25rem; }
+  .contacto { --azul: #fff; margin-top: var(--aire); background: var(--grafito); color: #fff; padding-block: clamp(5rem, 9vw, 8.5rem) 1.25rem; }
   .contacto :focus-visible { outline-color: #fff; }
   .correo { font-size: clamp(1.25rem, 3.6vw, 3.25rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.2; text-decoration: underline; text-decoration-thickness: 0.06em; text-underline-offset: 0.2em; overflow-wrap: anywhere; transition: text-underline-offset 0.2s; }
   .correo:hover { text-underline-offset: 0.28em; }
@@ -137,23 +126,15 @@ p, li, dd { text-wrap: pretty; }
   .saltar:focus { top: 1rem; }
 
   @media (max-width: 40rem) {
-    .escena-texto .t-s { font-size: 1.05rem; }
-    .escena-botones .boton { flex: 1; padding-inline: 0.5rem; white-space: nowrap; }
-    .pieza { flex-direction: column; align-items: flex-start; gap: 0.4rem; }
-    .pieza svg { width: 1.6rem; height: 1.6rem; }
-    .pieza b { font-size: 1rem; }
-    .pieza small { display: none; }
+    .portada-texto .t-s { font-size: 1.05rem; }
+    .portada-botones .boton { flex: 1; padding-inline: 0.5rem; white-space: nowrap; }
+    .web { width: 90%; }
   }
   @media (min-width: 40rem) {
-    .escena { --alto-s: clamp(14rem, 34svh, 26rem); }
     .tecnologias { grid-template-columns: 1fr 1fr; }
   }
   @media (min-width: 64rem) {
-    .escena { min-height: clamp(36rem, calc(100svh - 4rem - var(--borde)), 62rem); }
-    .piezas { margin-top: 0; }
-    .escena-s { left: auto; right: 9%; translate: none; bottom: 21%; height: min(48%, 32vw); }
-    .escena-dentro { padding-block: clamp(2rem, 7svh, 4.5rem) 1.25rem; }
-    .escena-texto { gap: clamp(1.25rem, 3svh, 2rem); }
+    .portada-dentro { grid-template-columns: minmax(0, 6fr) minmax(0, 7fr); gap: clamp(2rem, 4vw, 4rem); align-items: center; min-height: clamp(34rem, calc(100svh - 4rem - var(--borde)), 58rem); }
     .panel-grande { grid-template-columns: 7fr 5fr; gap: 5rem; }
     .panel-grande .lamina { align-self: start; position: sticky; top: 6rem; }
     .puesto { grid-template-columns: 4fr 8fr; gap: 4rem; }

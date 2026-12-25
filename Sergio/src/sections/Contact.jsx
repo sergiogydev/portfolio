@@ -28,6 +28,11 @@ export default function Contact() {
         <div className="pie">
           <p className="flex items-center gap-2.5"><Marca size={24} />{profile.name}</p>
           <p>{profile.location}, {new Date().getFullYear()}</p>
+          <p>
+            Foto de la catedral, en la captura de Asturica:{" "}
+            <a className="underline" href="https://commons.wikimedia.org/wiki/File:Le%C3%B3n_-_Catedral_de_Santa_Mar%C3%ADa_-_2025-08-20_-_642A7976.jpg">Rafa Esteve</a>,{" "}
+            <a className="underline" href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">CC BY-SA 4.0</a>
+          </p>
         </div>
       </div>
     </footer>
